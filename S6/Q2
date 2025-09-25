@@ -1,0 +1,79 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void concatenateFiles(const char *file1, const char *file2, const char *file3)
+{
+    FILE *f1 = fopen(file1, "r");
+    FILE *f2 = fopen(file2, "r");
+    FILE *f3 = fopen(file3, "w");
+
+    if (f1 == NULL || f2 == NULL || f3 == NULL)
+    {
+        printf("Error opening files.\n");
+        if (f1) fclose(f1);
+        if (f2) fclose(f2);
+        if (f3) fclose(f3);
+        return;
+    }
+
+    int ch;
+    // Copy contents of first file
+    while ((ch = fgetc(f1)) != EOF)
+        fputc(ch, f3);
+
+    // Copy contents of second file
+    while ((ch = fgetc(f2)) != EOF)
+        fputc(ch, f3);
+
+    printf("✅ Files concatenated and saved into '%s'.\n", file3);
+
+    fclose(f1);
+    fclose(f2);
+    fclose(f3);
+}
+
+int main()
+{
+    char file1[100], file2[100], file3[100];
+    int choice;
+
+    printf("Enter first file name: ");
+    scanf("%s", file1);
+    printf("Enter second file name: ");
+    scanf("%s", file2);
+
+    do
+    {
+        printf("\n==== MENU ====\n");
+        printf("1. Concatenate two files\n");
+        printf("2. Save in third file\n");
+        printf("3. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            printf("Enter output file name to save: ");
+            scanf("%s", file3);
+            concatenateFiles(file1, file2, file3);
+            break;
+
+        case 2:
+            printf("Enter output file name to save: ");
+            scanf("%s", file3);
+            concatenateFiles(file1, file2, file3);
+            printf("✅ File saved successfully.\n");
+            break;
+
+        case 3:
+            printf("Exiting program...\n");
+            break;
+
+        default:
+            printf("Invalid choice. Try again.\n");
+        }
+    } while (choice != 3);
+
+    return 0;
+}
